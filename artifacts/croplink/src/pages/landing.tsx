@@ -352,48 +352,91 @@ export default function LandingPage() {
       <EcosystemConnector />
 
       {/* Impact & Outcomes */}
-      <section className="py-24 bg-white relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-bold font-display mb-4 tracking-tight">
+      <section className="relative overflow-hidden" style={{ background: "#0d2818" }}>
+        {/* Top wave — color matching EcosystemConnector above (#0d2818) */}
+        <div style={{ position: "absolute", top: 0, left: 0, right: 0, lineHeight: 0, zIndex: 1 }}>
+          <svg viewBox="0 0 1440 90" preserveAspectRatio="none" style={{ width: "100%", height: 90, display: "block" }}>
+            <path d="M0,0 C240,90 480,0 720,60 C960,90 1200,20 1440,60 L1440,0 Z" fill="#0d2818" />
+          </svg>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative" style={{ paddingTop: 120, paddingBottom: 96, zIndex: 2 }}>
+          <motion.div
+            className="text-center mb-16"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+          >
+            <h2
+              className="mb-4 tracking-tight"
+              style={{ color: "white", fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: "clamp(32px, 5vw, 48px)", lineHeight: 1.1 }}
+            >
               What We're Building Toward
             </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            <p className="text-xl max-w-2xl mx-auto leading-relaxed" style={{ color: "rgba(255,255,255,0.6)" }}>
               CropLink is in active pilot development in Madhya Pradesh. These are our Year 1 targets.
             </p>
-          </div>
+          </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               { label: "Farmers — Pilot Target", value: "500", sub: "Madhya Pradesh, Year 1", icon: Users },
-              {
-                label: "Hidden fees for farmers",
-                value: "₹0",
-                sub: "Buyer-side commission only",
-                icon: TrendingUp,
-              },
-              {
-                label: "Contract timing",
-                value: "Pre-harvest",
-                sub: "Agreed before sowing, not after",
-                icon: Sprout,
-              },
+              { label: "Hidden fees for farmers", value: "₹0", sub: "Buyer-side commission only", icon: TrendingUp },
+              { label: "Contract timing", value: "Pre-harvest", sub: "Agreed before sowing, not after", icon: Sprout },
             ].map((metric, idx) => (
-              <Card key={idx} className="border-border hover-elevate group bg-white/50 backdrop-blur-sm">
-                <CardContent className="p-10 text-center">
-                  <div className="mb-6 mx-auto bg-primary/10 p-4 rounded-2xl w-fit group-hover:rotate-6 group-hover:scale-110 transition-transform duration-300">
-                    <metric.icon className="w-8 h-8 text-primary" />
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 48 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.6, delay: idx * 0.2, ease: "easeOut" }}
+              >
+                <div
+                  style={{
+                    background: "rgba(255,255,255,0.06)",
+                    border: "1px solid rgba(255,255,255,0.12)",
+                    borderRadius: 16,
+                    padding: "40px 32px",
+                    textAlign: "center",
+                    height: "100%",
+                  }}
+                >
+                  <div
+                    style={{
+                      marginBottom: 24,
+                      marginLeft: "auto",
+                      marginRight: "auto",
+                      width: "fit-content",
+                      background: "rgba(212,160,23,0.15)",
+                      padding: 16,
+                      borderRadius: 16,
+                    }}
+                  >
+                    <metric.icon style={{ width: 32, height: 32, color: "#D4A017" }} />
                   </div>
-                  <div className="text-4xl font-display font-extrabold text-foreground mb-2">
+                  <div
+                    style={{
+                      fontSize: 52,
+                      fontWeight: 700,
+                      color: "#D4A017",
+                      fontFamily: "'Outfit', sans-serif",
+                      marginBottom: 8,
+                      lineHeight: 1.1,
+                    }}
+                  >
                     {metric.value}
                   </div>
-                  <div className="text-lg font-bold text-primary mb-2">{metric.label}</div>
-                  <div className="text-sm text-muted-foreground">{metric.sub}</div>
-                </CardContent>
-              </Card>
+                  <div style={{ color: "white", fontWeight: 700, fontSize: 16, marginBottom: 8 }}>
+                    {metric.label}
+                  </div>
+                  <div style={{ color: "rgba(255,255,255,0.5)", fontSize: 14 }}>
+                    {metric.sub}
+                  </div>
+                </div>
+              </motion.div>
             ))}
           </div>
-
         </div>
       </section>
 
