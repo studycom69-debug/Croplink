@@ -31,4 +31,16 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use("/api", router);
 
+if (process.env.NODE_ENV === "development") {
+  const { createProxyMiddleware } = await import("http-proxy-middleware");
+  app.use(
+    "/",
+    createProxyMiddleware({
+      target: "http://localhost:5000",
+      changeOrigin: true,
+      ws: true,
+    }),
+  );
+}
+
 export default app;
