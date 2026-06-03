@@ -1,0 +1,83 @@
+Replace the "How CropLink Handles Risk" section 
+with an interactive "Buffer Visualizer" component.
+
+CONCEPT:
+A visual grid of farmer dots representing a 
+cluster of 50 farmers across a region. 
+User can click three scenario buttons to see 
+how CropLink's risk buffer works visually.
+
+DESIGN:
+- Section background: #F8F4EE warm off-white
+- Section title: "How CropLink Handles Risk"
+  Syne bold, 48px, #1B4332
+- Subtitle: "One farmer fails. The contract doesn't."
+  DM Sans, 18px, muted
+
+FARMER DOT GRID:
+- Show 50 small circular dots in a 10x5 grid
+- Each dot represents one farmer
+- Default state: all dots #2D6A4F green
+- Failed state: dot turns #ef4444 red
+- Dot size: 20px diameter
+- Gap between dots: 8px
+- Add subtle pulse animation on green dots
+
+THREE SCENARIO BUTTONS above the grid:
+1. "Normal Season" 
+2. "Drought Hits"
+3. "Oversupply"
+
+Style: pill shaped buttons, active state 
+background #1B4332 green white text,
+inactive state outline only
+
+SCENARIO LOGIC:
+
+Normal Season (default):
+- All 50 dots green
+- Supply confidence bar: 94%
+- Price range: ₹26-₹32
+- Status text: "Optimal conditions. 
+  Full supply committed."
+
+Drought Hits:
+- Animate 12 random dots turning red 
+  one by one with 100ms delay between each
+- Supply confidence bar animates down to: 76%
+- Price range: ₹28-₹34 (adjusts upward)
+- Status text: "12 farmers affected by drought. 
+  Buffer absorbs the shock. 
+  Contract holds."
+- Show text below grid: 
+  "38 farmers still delivering. 
+  Multi-region backup activated."
+
+Oversupply:
+- All 50 dots green
+- 8 additional dots appear in gold color 
+  #D4A017 — representing excess supply
+- Supply confidence bar: 100%
+- Price range: ₹22-₹26 (adjusts downward)
+- Status text: "Excess supply detected. 
+  Redirecting 8 units to alternative markets."
+- Show text: "Farmers protected. 
+  Buyers get committed supply. 
+  Surplus finds new buyers."
+
+SUPPLY CONFIDENCE BAR:
+- Label: "Supply Confidence"
+- Animated progress bar
+- Color: #2D6A4F green
+- Animates smoothly when scenario changes
+- Show percentage number
+
+BOTTOM TEXT after visualizer:
+"CropLink doesn't eliminate agricultural risk. 
+It makes risk visible, distributed, 
+and manageable — before planting."
+Font: Playfair Display italic, 22px, #1B4332
+
+Use Framer Motion for all animations.
+Smooth transitions between scenarios.
+Mobile responsive.

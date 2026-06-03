@@ -1,0 +1,92 @@
+Replace the current "Built for India's Agricultural 
+Ecosystem" section with a stacking layers design.
+
+SECTION:
+Background: #0d2818 very dark green
+Padding: 100px top and bottom
+Full width
+
+TITLE:
+"Built for India's Agricultural Ecosystem"
+Syne bold 44px white centered
+Subtitle: "Every layer connects. Every layer protects."
+16px rgba(255,255,255,0.5) centered
+margin-bottom 60px
+
+FOUR STACKING LAYERS:
+Max-width 800px centered
+Each layer is a full-width horizontal strip
+
+Each strip:
+- Background: rgba(255,255,255,0.05)
+- Border: 1px solid rgba(255,255,255,0.1)
+- Border-radius: 12px
+- Padding: 28px 36px
+- Display: flex, space-between
+- margin-bottom: 12px
+
+Left side of each strip:
+- Tabler icon 24px gold #D4A017
+- Title: Syne bold 18px white, margin-left 14px
+- Subtitle: 13px rgba(255,255,255,0.5) below title
+
+Right side of each strip:
+- Single line stat text
+- 13px rgba(255,255,255,0.6)
+- Text align right
+- Max-width 280px
+
+STRIP CONTENT:
+
+Strip 1 — FPO Compatible:
+Icon: ti-users
+Title: "FPO Compatible"
+Subtitle: "Farmer aggregation layer"
+Right stat: "Works with registered FPOs across India"
+
+Strip 2 — Govt Scheme Ready:
+Icon: ti-building-bank
+Title: "Govt Scheme Ready"
+Subtitle: "NABARD & SFAC aligned"
+Right stat: "Zero friction with government programs"
+
+Strip 3 — Structured Contracts:
+Icon: ti-file-certificate
+Title: "Structured Contracts"
+Subtitle: "Legal framework in place"
+Right stat: "Farmer-first terms, legally reviewed"
+
+Strip 4 — Escrow Payment:
+Icon: ti-shield-lock
+Title: "Escrow Payment"
+Subtitle: "Roadmap — Year 2"
+Right stat: "Coming Year 2 — currently in design"
+Entire strip 4 opacity: 0.4
+No gold icon — icon color rgba(255,255,255,0.3)
+
+ENTRANCE ANIMATIONS using Framer Motion:
+Each strip starts: opacity 0, y: 60px
+Animates to: opacity 1, y: 0
+Spring physics: stiffness 180, damping 22
+Stagger: 0.3s between each strip
+Trigger: whileInView, once: false
+
+GOLD SPINE LINE:
+After all 4 strips are visible (delay 1.4s)
+A vertical gold line draws itself
+Position: absolute, left side of the strips
+Left: -20px from strip container
+Top to bottom of all 4 strips
+Color: #D4A017
+Width: 2px
+Draws using height animation: 0 to 100%
+Duration: 0.8s ease-in-out
+
+BOTTOM PILLS:
+After spine line completes (delay 2.4s)
+Three pills fade in together:
+"Madhya Pradesh — Pilot State"
+"January 2026 — Founded"
+"₹0 — Farmer Fees"
+Same style as existing pills
+Center aligned, margin-top 48px

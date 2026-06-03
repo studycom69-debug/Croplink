@@ -1,0 +1,85 @@
+Replace the current cluster grid in the 
+BufferVisualizer with an interactive India 
+map visualization.
+
+Install react-simple-maps package.
+
+Build an IndiaMapVisualizer component:
+
+Import ComposableMap, Geographies, Geography 
+from react-simple-maps.
+
+Use this geography URL for India states:
+https://raw.githubusercontent.com/deldersveld/topojson/master/countries/india/india-states.json
+
+MAP SETUP:
+- ComposableMap width 800 height 500
+- Center on India: center={[82, 22]} scale={1000}
+- Background: transparent
+- All states default color: #e8f5e9 light green
+
+DEFINE these 5 active states by name:
+- "Madhya Pradesh" 
+- "Punjab"
+- "Maharashtra"  
+- "Karnataka"
+- "Uttar Pradesh"
+
+STATE COLORS per scenario:
+
+Normal Season:
+- Active states: #2D6A4F deep green
+- Other states: #e8f5e9 very light green
+- Active states show subtle pulse animation
+
+Drought Hits:
+- Punjab: #ef4444 red — "Drought Affected"
+- Maharashtra: #f97316 orange — "Partial Risk"
+- Madhya Pradesh: #2D6A4F green — "Backup Active"
+- Karnataka: #2D6A4F green — "Backup Active"
+- Uttar Pradesh: #2D6A4F green — "Backup Active"
+- Other states: #e8f5e9
+
+Oversupply:
+- All 5 active states: #2D6A4F green
+- Show gold #D4A017 overlay/border on 
+  Maharashtra and Punjab — "Excess Supply"
+- Other states: #e8f5e9
+
+HOVER TOOLTIP:
+When hovering over an active state show 
+a small tooltip:
+- State name
+- Farmers: [number]
+- Status: [Active/Affected/Backup]
+Tooltip style: white background, 
+#1B4332 text, rounded, shadow
+
+FARMER COUNTS per state:
+- Madhya Pradesh: 18 farmers
+- Punjab: 12 farmers
+- Maharashtra: 10 farmers
+- Karnataka: 8 farmers
+- Uttar Pradesh: 14 farmers
+- Total: 62 farmers shown on map
+
+KEEP the existing:
+- Three scenario buttons (Normal/Drought/Oversupply)
+- Live contract counter below map
+  (Farmers Delivering / Supply Secured / 
+  Contract Status PROTECTED badge)
+- Supply Confidence bar
+- Price Range
+- Status text
+- Playfair italic closing quote
+
+ANIMATIONS:
+- State color transitions: 0.6s smooth
+- Use Framer Motion for counter animations
+- Pulse animation on active green states
+
+MAP SIZE:
+- Max width 750px, centered
+- Responsive on mobile: scale down
+
+Section background: #F8F4EE warm off-white

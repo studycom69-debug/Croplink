@@ -1,0 +1,137 @@
+Replace the "Built for India's Agricultural Ecosystem" 
+section completely with a scroll-driven tractor journey.
+
+SECTION:
+Background: #0d2818 very dark green
+Height: 500vh — tall section so scroll has room
+Position: relative
+
+STICKY CONTAINER:
+Position: sticky, top: 0
+Height: 100vh
+Display: flex, flex-direction: column
+Align-items: center, justify-content: center
+Overflow: hidden
+
+TITLE at top:
+"Built for India's Agricultural Ecosystem"
+Syne bold 36px white, margin-bottom 60px
+
+ROAD:
+Horizontal line across the middle of the screen
+Width: 80% of viewport, centered
+Height: 3px
+Background: rgba(255,255,255,0.15)
+Position: relative
+
+GOLD PROGRESS LINE:
+Same position as road, on top of it
+Height: 3px
+Background: #D4A017
+Width: animates from 0% to 100% 
+based on scroll progress through the section
+
+4 CHECKPOINT NODES on the road:
+Evenly spaced at 0%, 33%, 66%, 100% of road width
+Each node:
+- Circle 16px diameter
+- Default: rgba(255,255,255,0.2) background
+- Active: #D4A017 gold background
+  with outer ring pulse animation
+- Position: absolute on the road line
+
+TRACTOR ICON:
+Use emoji 🚜 or a simple SVG tractor shape
+Size: 32px
+Position: absolute on the road
+Moves horizontally based on scroll progress
+Smooth transition: 0.1s
+
+CHECKPOINT CARDS:
+Each card appears ABOVE the road when 
+tractor reaches that checkpoint
+Card appears with: opacity 0→1, y: 20px→0
+Spring animation
+
+Card style:
+- Background: rgba(255,255,255,0.07)
+- Border: 1px solid rgba(212,161,23,0.4) gold
+- Border-radius: 12px
+- Padding: 20px 24px
+- Max-width: 220px
+- Position: absolute, bottom: 60px
+- Centered above its checkpoint node
+
+Card content:
+
+Checkpoint 1 (0% — leftmost):
+Icon: ti-users gold
+Title: "FPO Compatible" white bold
+Body: "We work directly through registered 
+FPOs — farmers never deal with us alone. 
+The FPO is your trust layer."
+Small stat: "50,000+ FPOs in India"
+
+Checkpoint 2 (33%):
+Icon: ti-building-bank gold
+Title: "Govt Scheme Ready"
+Body: "Every contract is aligned with 
+PMFBY insurance and NABARD guidelines. 
+Zero conflict with existing schemes."
+Small stat: "NABARD & SFAC aligned"
+
+Checkpoint 3 (66%):
+Icon: ti-file-certificate gold
+Title: "Structured Contracts"
+Body: "Range-based agreements — not rigid 
+fixed contracts. Both sides sign before 
+sowing. No surprises at harvest."
+Small stat: "Legally reviewed framework"
+
+Checkpoint 4 (100% — rightmost):
+Icon: ti-shield-lock 
+rgba(255,255,255,0.3) grey
+Title: "Escrow Payment" 
+opacity 0.5 muted
+Body: "Secure payment held in escrow 
+until delivery confirmed. Protects 
+both farmer and buyer."
+Small stat: "Coming Year 2"
+Entire card: opacity 0.5
+
+SCROLL LOGIC using useEffect + 
+scroll event listener:
+
+Calculate scroll progress 0 to 1:
+const sectionTop = section.offsetTop
+const sectionHeight = section.offsetHeight - 
+  window.innerHeight
+const progress = (scrollY - sectionTop) / 
+  sectionHeight
+Clamp between 0 and 1
+
+Tractor position = progress * roadWidth
+
+Active checkpoint = which checkpoint 
+the tractor has passed:
+- progress > 0.0: checkpoint 1 active
+- progress > 0.25: checkpoint 2 active  
+- progress > 0.55: checkpoint 3 active
+- progress > 0.85: checkpoint 4 active
+
+Card visibility:
+Each card shows when its checkpoint 
+becomes active
+Fades in with Framer Motion animate
+
+BOTTOM of sticky container:
+Scroll hint text at very bottom:
+"scroll to explore →"
+12px rgba(255,255,255,0.3)
+Fades out once progress > 0.1
+
+MOBILE:
+On screens under 768px change to 
+vertical layout — road goes top to 
+bottom, tractor moves downward,
+cards appear to the right of each node

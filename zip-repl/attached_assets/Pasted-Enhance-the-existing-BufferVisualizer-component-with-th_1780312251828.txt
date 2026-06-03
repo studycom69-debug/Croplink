@@ -1,0 +1,84 @@
+Enhance the existing BufferVisualizer component 
+with these upgrades:
+
+1. REGION CLUSTERS
+Instead of one plain grid, organize the 50 
+farmer dots into 4 named regional clusters:
+
+Cluster 1: "Gwalior" — 14 farmers, top left
+Cluster 2: "Morena" — 12 farmers, top right  
+Cluster 3: "Shivpuri" — 13 farmers, bottom left
+Cluster 4: "Sagar" — 11 farmers, bottom right
+
+Each cluster has:
+- Region name label above it in 
+  Syne bold 13px #1B4332
+- Subtle dashed border box around the dots
+  border: 1px dashed rgba(45,106,79,0.3)
+- Border radius: 12px
+- Padding: 16px
+- Background: rgba(45,106,79,0.04)
+
+Layout: 2x2 grid of clusters, centered,
+max-width 700px
+
+2. FARMER ICONS
+Replace plain circles with farmer silhouette 
+SVG icons — simple person shape, 24px size.
+Green (#2D6A4F) when active.
+Red (#ef4444) when failed.
+Gold (#D4A017) when excess/oversupply.
+Add subtle pulse animation on active farmers.
+
+3. SCENARIO UPDATES FOR CLUSTERS
+
+Normal Season:
+- All 4 clusters fully green
+- All 50 farmers active
+
+Drought Hits:
+- Gwalior cluster: 8 of 14 turn red
+  (most affected region)
+- Morena cluster: 4 of 12 turn red
+  (partially affected)
+- Shivpuri cluster: all green
+  (unaffected — backup region)
+- Sagar cluster: all green
+  (unaffected — backup region)
+- Show label on Shivpuri and Sagar:
+  "Backup Active" in gold color
+
+Oversupply:
+- All clusters green
+- Each cluster shows 2-3 gold excess dots
+- Label on each cluster: "+2 excess" in gold
+
+4. LIVE CONTRACT COUNTER
+Below the cluster grid, show animated stats:
+
+Row of 3 stats side by side:
+
+"Farmers Delivering"    "Supply Secured"    "Contract Status"
+    38/50                   76%               PROTECTED
+  
+Numbers animate smoothly when scenario changes.
+"PROTECTED" badge: green background, 
+white text, rounded pill.
+When drought: still shows PROTECTED in green
+because buffer absorbed it.
+
+5. BOTTOM QUOTE
+Keep existing Playfair italic quote exactly 
+as is — it's perfect.
+
+6. VISUAL BACKGROUND
+Add a very faint outline of Madhya Pradesh 
+state shape as SVG path behind the clusters —
+opacity 0.06, color #1B4332
+This gives a geographic feel without 
+being distracting.
+Size: 600px wide, centered behind the grid.
+
+Keep all existing Framer Motion animations.
+Make fully mobile responsive — stack clusters 
+2x2 on desktop, 1 column on mobile.

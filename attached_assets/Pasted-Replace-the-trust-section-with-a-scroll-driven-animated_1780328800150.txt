@@ -1,0 +1,129 @@
+Replace the trust section with a 
+scroll-driven animated ecosystem connector.
+
+SECTION:
+Background: #0d2818 very dark green
+Padding: 100px top and bottom
+Full width
+
+TITLE:
+"Built for India's Agricultural Ecosystem"
+Syne bold 40px white centered
+Fade up on scroll into view
+Subtitle below: 
+"Every layer connects. Every layer protects."
+16px rgba(255,255,255,0.5) centered
+margin-bottom 80px
+
+MAIN VISUALIZATION:
+Four nodes connected by animated lines.
+Layout: horizontal row on desktop,
+vertical stack on mobile.
+Max-width 900px centered.
+
+Each node is a circle:
+- Diameter: 80px
+- Border: 2px solid rgba(255,255,255,0.15)
+- Background: rgba(255,255,255,0.04)
+- Center icon: Tabler icon 28px
+- Below circle: title 14px Syne bold white
+- Below title: subtitle 12px 
+  rgba(255,255,255,0.45)
+
+Node 1 — FPO Compatible:
+Icon: ti-users gold #D4A017
+Title: "FPO Compatible"
+Subtitle: "Farmer aggregation layer"
+
+Node 2 — Govt Scheme Ready:
+Icon: ti-building-bank gold #D4A017
+Title: "Govt Scheme Ready"
+Subtitle: "NABARD & SFAC aligned"
+
+Node 3 — Structured Contracts:
+Icon: ti-file-certificate gold #D4A017
+Title: "Structured Contracts"
+Subtitle: "Legal framework in place"
+
+Node 4 — Escrow Payment:
+Icon: ti-shield-lock 
+rgba(255,255,255,0.25) grey
+Title: "Escrow Payment"
+Subtitle: "Roadmap — Year 2"
+Node opacity: 0.4 — clearly future
+
+CONNECTING LINES between nodes:
+SVG line drawn with stroke-dasharray animation
+Color: #D4A017 harvest gold
+Width: 2px
+Dashed: 6px dash 4px gap
+
+NODE ACTIVATION ANIMATION
+triggered by scroll position using
+Intersection Observer:
+
+Step 1 — section enters view:
+Title and subtitle fade up
+
+Step 2 — 0.3s later:
+Node 1 activates:
+- Circle border color → #D4A017 gold
+- Background → rgba(212,161,23,0.12)
+- Icon color → #D4A017
+- Scale: bounces 0.8 → 1.1 → 1.0
+- Gold outer ring pulse expands 
+  and fades outward once
+
+Step 3 — 0.6s later:
+Line between Node 1 and 2 draws itself
+stroke-dashoffset animates from 
+full length to 0
+Duration: 0.5s ease-in-out
+
+Step 4 — 1.1s later:
+Node 2 activates same as Node 1
+
+Step 5 — 1.4s:
+Line 2→3 draws itself
+
+Step 6 — 1.9s:
+Node 3 activates
+
+Step 7 — 2.2s:
+Line 3→4 draws itself
+But line color: rgba(255,255,255,0.2)
+Dashed more sparsely — showing 
+it's a future connection
+
+Step 8 — 2.7s:
+Node 4 appears with opacity 0.4
+No gold activation — stays muted grey
+Small "Coming Year 2" badge appears
+below the subtitle
+
+BOTTOM ROW after nodes:
+Three small stat pills in a row centered:
+"Madhya Pradesh — Pilot State"
+"January 2026 — Founded"  
+"₹0 — Farmer Fees"
+
+Pill style:
+background rgba(255,255,255,0.06)
+border 1px rgba(255,255,255,0.12)
+border-radius 20px
+padding 8px 20px
+font-size 13px
+color rgba(255,255,255,0.6)
+gap 16px between pills
+
+These three pills fade in together 
+after all nodes are active — 0.4s 
+stagger between each pill
+
+OVERALL:
+Use Framer Motion for all animations
+Spring physics: stiffness 180 damping 22
+Replay animation every time section 
+enters viewport — not just once
+Mobile: stack nodes vertically with
+vertical connecting lines
