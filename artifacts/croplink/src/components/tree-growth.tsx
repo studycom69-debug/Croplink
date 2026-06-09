@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 
 const GOLD = "#D4A017";
@@ -39,6 +40,153 @@ const pills = [
   "₹0 — Farmer Fees",
 ];
 
+function Row({ row, idx }: { row: typeof rows[number]; idx: number }) {
+  const [hovered, setHovered] = useState(false);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: -60 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true }}
+      transition={{
+        type: "spring",
+        stiffness: 120,
+        damping: 20,
+        delay: idx * 0.15,
+      }}
+      style={{ opacity: row.muted ? 0.35 : 1 }}
+    >
+      {/* Row content */}
+      <div
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 32,
+          paddingTop: 28,
+          paddingBottom: 28,
+          paddingLeft: hovered ? 12 : 0,
+          borderLeft: hovered ? `3px solid ${GOLD}` : "3px solid transparent",
+          background: hovered ? "rgba(212,161,23,0.04)" : "transparent",
+          transition: "all 0.25s ease",
+          cursor: "default",
+        }}
+      >
+        {/* Number */}
+        <div
+          style={{
+            fontFamily: "'Syne', sans-serif",
+            fontWeight: 700,
+            fontSize: 48,
+            color: hovered
+              ? "rgba(212,161,23,0.6)"
+              : `rgba(212,161,23,${row.muted ? 0.15 : 0.2})`,
+            minWidth: 80,
+            lineHeight: 1,
+            flexShrink: 0,
+            transition: "color 0.25s ease",
+          }}
+        >
+          {row.n}
+        </div>
+
+        {/* Text */}
+        <div style={{ flex: 1 }}>
+          <div
+            style={{
+              fontFamily: "'Syne', sans-serif",
+              fontWeight: 700,
+              fontSize: 22,
+              color: "white",
+              lineHeight: 1.2,
+            }}
+          >
+            {row.title}
+          </div>
+          <div
+            style={{
+              fontSize: 14,
+              color: "rgba(255,255,255,0.45)",
+              marginTop: 4,
+            }}
+          >
+            {row.sub}
+          </div>
+        </div>
+
+        {/* Stat */}
+        <div style={{ textAlign: "right", flexShrink: 0 }}>
+          {row.muted ? (
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "flex-end",
+                gap: 6,
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: "'Syne', sans-serif",
+                  fontWeight: 700,
+                  fontSize: 30,
+                  color: GOLD,
+                }}
+              >
+                {row.stat}
+              </span>
+              <span
+                style={{
+                  background: "rgba(255,255,255,0.05)",
+                  border: "1px solid rgba(255,255,255,0.1)",
+                  borderRadius: 20,
+                  padding: "4px 12px",
+                  fontSize: 11,
+                  color: "rgba(255,255,255,0.25)",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                COMING SOON
+              </span>
+            </div>
+          ) : (
+            <span
+              style={{
+                fontFamily: "'Syne', sans-serif",
+                fontWeight: 700,
+                fontSize: 30,
+                color: GOLD,
+              }}
+            >
+              {row.stat}
+            </span>
+          )}
+        </div>
+      </div>
+
+      {/* Animated underline */}
+      <div style={{ overflow: "hidden", height: 1 }}>
+        <motion.div
+          initial={{ width: "0%" }}
+          whileInView={{ width: "100%" }}
+          viewport={{ once: true }}
+          transition={{
+            duration: 0.6,
+            ease: "easeOut",
+            delay: idx * 0.15,
+          }}
+          style={{
+            height: 1,
+            background: GOLD,
+            opacity: row.muted ? 0.2 : 0.25,
+          }}
+        />
+      </div>
+    </motion.div>
+  );
+}
+
 export function TreeGrowth() {
   return (
     <section
@@ -69,128 +217,15 @@ export function TreeGrowth() {
         >
           Built for India's Agricultural Ecosystem
         </h2>
-        <p
-          style={{
-            fontSize: 16,
-            color: "rgba(255,255,255,0.5)",
-            margin: 0,
-          }}
-        >
+        <p style={{ fontSize: 16, color: "rgba(255,255,255,0.5)", margin: 0 }}>
           Every layer connects. Every layer protects.
         </p>
       </motion.div>
 
       {/* Rows */}
-      <div
-        style={{
-          maxWidth: 860,
-          margin: "0 auto",
-          padding: "0 24px",
-        }}
-      >
+      <div style={{ maxWidth: 860, margin: "0 auto", padding: "0 24px" }}>
         {rows.map((row, idx) => (
-          <motion.div
-            key={row.n}
-            initial={{ opacity: 0, x: -60 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{
-              type: "spring",
-              stiffness: 120,
-              damping: 20,
-              delay: idx * 0.15,
-            }}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 32,
-              paddingTop: 28,
-              paddingBottom: 28,
-              borderBottom: "1px solid rgba(255,255,255,0.06)",
-              opacity: row.muted ? 0.35 : 1,
-            }}
-          >
-            {/* Number */}
-            <div
-              style={{
-                fontFamily: "'Syne', sans-serif",
-                fontWeight: 700,
-                fontSize: 48,
-                color: `rgba(212,161,23,${row.muted ? 0.15 : 0.2})`,
-                minWidth: 80,
-                lineHeight: 1,
-                flexShrink: 0,
-              }}
-            >
-              {row.n}
-            </div>
-
-            {/* Text */}
-            <div style={{ flex: 1 }}>
-              <div
-                style={{
-                  fontFamily: "'Syne', sans-serif",
-                  fontWeight: 700,
-                  fontSize: 22,
-                  color: "white",
-                  lineHeight: 1.2,
-                }}
-              >
-                {row.title}
-              </div>
-              <div
-                style={{
-                  fontSize: 14,
-                  color: "rgba(255,255,255,0.45)",
-                  marginTop: 4,
-                }}
-              >
-                {row.sub}
-              </div>
-            </div>
-
-            {/* Stat */}
-            <div style={{ textAlign: "right", flexShrink: 0 }}>
-              {row.muted ? (
-                <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 6 }}>
-                  <span
-                    style={{
-                      fontFamily: "'Syne', sans-serif",
-                      fontWeight: 700,
-                      fontSize: 22,
-                      color: GOLD,
-                    }}
-                  >
-                    {row.stat}
-                  </span>
-                  <span
-                    style={{
-                      background: "rgba(255,255,255,0.05)",
-                      border: "1px solid rgba(255,255,255,0.1)",
-                      borderRadius: 20,
-                      padding: "4px 12px",
-                      fontSize: 11,
-                      color: "rgba(255,255,255,0.25)",
-                      whiteSpace: "nowrap",
-                    }}
-                  >
-                    COMING SOON
-                  </span>
-                </div>
-              ) : (
-                <span
-                  style={{
-                    fontFamily: "'Syne', sans-serif",
-                    fontWeight: 700,
-                    fontSize: 22,
-                    color: GOLD,
-                  }}
-                >
-                  {row.stat}
-                </span>
-              )}
-            </div>
-          </motion.div>
+          <Row key={row.n} row={row} idx={idx} />
         ))}
       </div>
 
