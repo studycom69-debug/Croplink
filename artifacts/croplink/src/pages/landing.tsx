@@ -19,12 +19,14 @@ import {
   FileCheck,
   ShieldEllipsis,
   CreditCard,
+  Calendar,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { BufferVisualizer } from "@/components/buffer-visualizer";
 import { TreeGrowth } from "@/components/tree-growth";
+import { StatColumns } from "@/components/stat-columns";
 
 export default function LandingPage() {
   return (
@@ -379,64 +381,7 @@ export default function LandingPage() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              { label: "Farmers — Pilot Target", value: "500", sub: "Madhya Pradesh, Year 1", icon: Users },
-              { label: "Hidden fees for farmers", value: "₹0", sub: "Buyer-side commission only", icon: TrendingUp },
-              { label: "Contract timing", value: "Pre-harvest", sub: "Agreed before sowing, not after", icon: Sprout },
-            ].map((metric, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 48 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.6, delay: idx * 0.2, ease: "easeOut" }}
-              >
-                <div
-                  style={{
-                    background: "#FFFFFF",
-                    border: "1px solid rgba(27,67,50,0.1)",
-                    borderRadius: 16,
-                    padding: "40px 32px",
-                    textAlign: "center",
-                    height: "100%",
-                  }}
-                >
-                  <div
-                    style={{
-                      marginBottom: 24,
-                      marginLeft: "auto",
-                      marginRight: "auto",
-                      width: "fit-content",
-                      background: "rgba(212,161,23,0.1)",
-                      padding: 16,
-                      borderRadius: 16,
-                    }}
-                  >
-                    <metric.icon style={{ width: 32, height: 32, color: "#D4A017" }} />
-                  </div>
-                  <div
-                    style={{
-                      fontSize: 52,
-                      fontWeight: 700,
-                      color: "#D4A017",
-                      fontFamily: "'Outfit', sans-serif",
-                      marginBottom: 8,
-                      lineHeight: 1.1,
-                    }}
-                  >
-                    {metric.value}
-                  </div>
-                  <div style={{ color: "#1B4332", fontWeight: 700, fontSize: 16, marginBottom: 8 }}>
-                    {metric.label}
-                  </div>
-                  <div style={{ color: "rgba(27,67,50,0.5)", fontSize: 14 }}>
-                    {metric.sub}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+          <StatColumns />
         </div>
       </section>
 
