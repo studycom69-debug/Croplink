@@ -361,26 +361,7 @@ export default function LandingPage() {
             <path d="M0,0 C360,90 720,20 1080,70 C1260,90 1380,50 1440,60 L1440,0 Z" fill="#F8F4EE" />
           </svg>
         </div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative" style={{ paddingTop: 120, paddingBottom: 96, zIndex: 2 }}>
-          <motion.div
-            className="text-center mb-16"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-          >
-            <h2
-              className="mb-4 tracking-tight"
-              style={{ color: "#1B4332", fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: "clamp(32px, 5vw, 48px)", lineHeight: 1.1 }}
-            >
-              What We're Building Toward
-            </h2>
-            <p className="text-xl max-w-2xl mx-auto leading-relaxed" style={{ color: "rgba(27,67,50,0.6)" }}>
-              CropLink is in active pilot development in Madhya Pradesh. These are our Year 1 targets.
-            </p>
-          </motion.div>
-
+        <div style={{ position: "relative", zIndex: 2 }}>
           <StatColumns />
         </div>
       </section>

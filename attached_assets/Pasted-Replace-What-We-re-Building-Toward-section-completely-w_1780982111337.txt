@@ -1,0 +1,151 @@
+Replace "What We're Building Toward" section 
+completely with this exact layout.
+
+SECTION:
+Background: #F8F4EE
+Padding: 100px top and bottom
+Position: relative, overflow hidden
+
+HEADER ROW:
+max-width 900px centered
+display flex, justify-content space-between
+align-items flex-start
+margin-bottom 72px
+
+Left: 
+"What We're Building Toward"
+Syne bold 42px #1B4332 max-width 400px
+
+Right:
+"CropLink is in active pilot development 
+in Madhya Pradesh. These are our Year 1 targets."
+14px rgba(27,67,50,0.55) max-width 280px
+line-height 1.7
+
+MAIN GRID:
+max-width 960px centered
+display grid
+grid-template-columns: 1fr 160px 1fr
+gap 56px
+align-items center
+
+LEFT COLUMN — right-aligned text:
+text-align right
+display flex, flex-direction column, gap 48px
+
+POINT 1:
+Gold dot 6px circle #D4A017 
+  float right, margin-left 10px
+Label: "PILOT TARGET"
+  11px #D4A017 letter-spacing 2px
+  font-weight 700 margin-bottom 6px
+Title: "500 Farmers"
+  Syne bold 26px #1B4332
+Body: "Wheat and soybean farmers 
+in Madhya Pradesh, Year 1."
+  13px rgba(27,67,50,0.5) margin-top 6px
+  line-height 1.6
+
+POINT 2:
+Label: "FOR FARMERS, ALWAYS"
+  11px #D4A017 letter-spacing 2px
+Title: "₹0 Hidden Fees"
+  Syne bold 26px #1B4332
+Body: "CropLink charges only the buyer. 
+Farmers pay nothing. Ever."
+  13px rgba(27,67,50,0.5) margin-top 6px
+
+CENTER COLUMN:
+position relative
+display flex
+align-items center
+justify-content center
+
+Behind wheat — soft glow circle:
+width 120px height 120px
+background rgba(212,161,23,0.08)
+border-radius 50%
+position absolute
+top 50% left 50%
+transform translate(-50%, -50%)
+
+Wheat SVG width 100px height 240px:
+<svg width="100" height="240" viewBox="0 0 100 240">
+  <line x1="50" y1="235" x2="50" y2="30" 
+    stroke="#D4A017" stroke-width="2.5" 
+    stroke-linecap="round"/>
+  <ellipse cx="34" cy="182" rx="7" ry="17" 
+    fill="#D4A017" opacity="0.8" 
+    transform="rotate(-35 34 182)"/>
+  <ellipse cx="66" cy="160" rx="7" ry="17" 
+    fill="#D4A017" opacity="0.8" 
+    transform="rotate(35 66 160)"/>
+  <ellipse cx="32" cy="136" rx="7" ry="17" 
+    fill="#D4A017" opacity="0.8" 
+    transform="rotate(-35 32 136)"/>
+  <ellipse cx="68" cy="113" rx="7" ry="17" 
+    fill="#D4A017" opacity="0.8" 
+    transform="rotate(35 68 113)"/>
+  <ellipse cx="34" cy="90" rx="7" ry="17" 
+    fill="#D4A017" opacity="0.8" 
+    transform="rotate(-30 34 90)"/>
+  <ellipse cx="66" cy="67" rx="7" ry="17" 
+    fill="#D4A017" opacity="0.8" 
+    transform="rotate(30 66 67)"/>
+  <ellipse cx="50" cy="34" rx="9" ry="19" 
+    fill="#D4A017" opacity="0.95"/>
+  <ellipse cx="24" cy="205" rx="3.5" ry="18" 
+    fill="#2D6A4F" opacity="0.55" 
+    transform="rotate(-50 24 205)"/>
+  <ellipse cx="76" cy="186" rx="3.5" ry="18" 
+    fill="#2D6A4F" opacity="0.55" 
+    transform="rotate(50 76 186)"/>
+  <ellipse cx="20" cy="150" rx="3.5" ry="16" 
+    fill="#2D6A4F" opacity="0.55" 
+    transform="rotate(-45 20 150)"/>
+  <ellipse cx="80" cy="128" rx="3.5" ry="16" 
+    fill="#2D6A4F" opacity="0.55" 
+    transform="rotate(45 80 128)"/>
+</svg>
+
+Two thin horizontal connector lines
+extending left and right from center:
+Left line: x from center-left to left column
+Right line: x from center-right to right column
+Both at y 40% and y 70% of center height
+stroke rgba(212,161,23,0.25) strokeWidth 1
+stroke-dasharray 4 4
+
+RIGHT COLUMN — left-aligned text:
+text-align left
+display flex flex-direction column gap 48px
+
+POINT 3:
+Label: "EVERY CONTRACT"
+  11px #D4A017 letter-spacing 2px
+Title: "100% Pre-harvest"
+  Syne bold 26px #1B4332
+Body: "Price agreed before sowing.
+No post-harvest renegotiation. Ever."
+  13px rgba(27,67,50,0.5) margin-top 6px
+
+POINT 4:
+Label: "PILOT STATE"
+  11px #D4A017 letter-spacing 2px
+Title: "Madhya Pradesh"
+  Syne bold 26px #1B4332
+Body: "Starting local, proving the model,
+then scaling across India."
+  13px rgba(27,67,50,0.5) margin-top 6px
+
+ENTRANCE ANIMATIONS with Framer Motion:
+Left column: x -50 to 0, opacity 0 to 1
+Right column: x 50 to 0, opacity 0 to 1
+Center wheat: scale 0.85 to 1, opacity 0 to 1
+All triggered whileInView once true
+Spring stiffness 90 damping 18
+Left and right stagger 0.1s between points
+
+Add SVG wave at TOP of section:
+color #F8F4EE flowing in from 
+dark green section above
