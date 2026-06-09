@@ -352,11 +352,11 @@ export default function LandingPage() {
       <TreeGrowth />
 
       {/* Impact & Outcomes */}
-      <section className="relative overflow-hidden" style={{ background: "#0d2818" }}>
-        {/* Top wave — color matching EcosystemConnector above (#0d2818) */}
+      <section className="relative overflow-hidden" style={{ background: "#F8F4EE" }}>
+        {/* Top wave — #F8F4EE flowing in from the dark green ecosystem section above */}
         <div style={{ position: "absolute", top: 0, left: 0, right: 0, lineHeight: 0, zIndex: 1 }}>
           <svg viewBox="0 0 1440 90" preserveAspectRatio="none" style={{ width: "100%", height: 90, display: "block" }}>
-            <path d="M0,0 C240,90 480,0 720,60 C960,90 1200,20 1440,60 L1440,0 Z" fill="#0d2818" />
+            <path d="M0,0 C360,90 720,20 1080,70 C1260,90 1380,50 1440,60 L1440,0 Z" fill="#F8F4EE" />
           </svg>
         </div>
 
@@ -370,11 +370,11 @@ export default function LandingPage() {
           >
             <h2
               className="mb-4 tracking-tight"
-              style={{ color: "white", fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: "clamp(32px, 5vw, 48px)", lineHeight: 1.1 }}
+              style={{ color: "#1B4332", fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: "clamp(32px, 5vw, 48px)", lineHeight: 1.1 }}
             >
               What We're Building Toward
             </h2>
-            <p className="text-xl max-w-2xl mx-auto leading-relaxed" style={{ color: "rgba(255,255,255,0.6)" }}>
+            <p className="text-xl max-w-2xl mx-auto leading-relaxed" style={{ color: "rgba(27,67,50,0.6)" }}>
               CropLink is in active pilot development in Madhya Pradesh. These are our Year 1 targets.
             </p>
           </motion.div>
@@ -394,8 +394,8 @@ export default function LandingPage() {
               >
                 <div
                   style={{
-                    background: "rgba(255,255,255,0.06)",
-                    border: "1px solid rgba(255,255,255,0.12)",
+                    background: "#FFFFFF",
+                    border: "1px solid rgba(27,67,50,0.1)",
                     borderRadius: 16,
                     padding: "40px 32px",
                     textAlign: "center",
@@ -408,7 +408,7 @@ export default function LandingPage() {
                       marginLeft: "auto",
                       marginRight: "auto",
                       width: "fit-content",
-                      background: "rgba(212,160,23,0.15)",
+                      background: "rgba(212,161,23,0.1)",
                       padding: 16,
                       borderRadius: 16,
                     }}
@@ -427,10 +427,10 @@ export default function LandingPage() {
                   >
                     {metric.value}
                   </div>
-                  <div style={{ color: "white", fontWeight: 700, fontSize: 16, marginBottom: 8 }}>
+                  <div style={{ color: "#1B4332", fontWeight: 700, fontSize: 16, marginBottom: 8 }}>
                     {metric.label}
                   </div>
-                  <div style={{ color: "rgba(255,255,255,0.5)", fontSize: 14 }}>
+                  <div style={{ color: "rgba(27,67,50,0.5)", fontSize: 14 }}>
                     {metric.sub}
                   </div>
                 </div>
