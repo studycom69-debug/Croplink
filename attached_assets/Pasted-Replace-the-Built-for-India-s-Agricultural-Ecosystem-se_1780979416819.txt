@@ -1,0 +1,91 @@
+Replace the "Built for India's Agricultural Ecosystem" 
+section with this clean design.
+
+SECTION:
+Background: #0d2818
+Padding: 100px top and bottom
+Full width
+
+TITLE centered:
+"Built for India's Agricultural Ecosystem"
+Syne bold 42px white
+Subtitle: "Every layer connects. Every layer protects."
+16px rgba(255,255,255,0.5)
+margin-bottom: 64px
+
+FOUR ROWS max-width 860px centered:
+Each row:
+- padding: 28px 0
+- border-bottom: 1px solid rgba(255,255,255,0.06)
+- display flex, align-items center
+- gap 32px
+
+Left: number "01" "02" "03" "04"
+  Syne bold 48px rgba(212,161,23,0.2)
+  min-width 80px
+
+Center: flex 1
+  Title: Syne bold 22px white
+  Subtitle: 14px rgba(255,255,255,0.45) 
+  margin-top 4px
+
+Right:
+  Stat text: Syne bold 22px #D4A017
+  text-align right
+
+ROW CONTENT:
+
+Row 1:
+Number: 01
+Title: FPO Compatible
+Subtitle: Works through registered farmer groups
+Stat: 50,000+ FPOs
+
+Row 2:
+Number: 02
+Title: Govt Scheme Ready
+Subtitle: NABARD & SFAC aligned
+Stat: Zero friction
+
+Row 3:
+Number: 03
+Title: Structured Contracts
+Subtitle: Signed before the first seed goes in
+Stat: Pre-harvest always
+
+Row 4 — MUTED:
+Number: 04 (opacity 0.3)
+Title: Escrow Payment (opacity 0.35)
+Subtitle: Secure payment infrastructure (opacity 0.3)
+Stat: "Year 2" with small pill badge 
+  "COMING SOON" 
+  background rgba(255,255,255,0.05)
+  border 1px solid rgba(255,255,255,0.1)
+  border-radius 20px
+  padding 4px 12px
+  font-size 11px
+  color rgba(255,255,255,0.25)
+
+ENTRANCE ANIMATION using Framer Motion:
+Each row starts: opacity 0, x: -60px
+Animates to: opacity 1, x: 0
+Spring: stiffness 120, damping 20
+Stagger: 0.15s between each row
+Trigger: whileInView, once: true
+
+AFTER all rows:
+Three small pills centered, margin-top 48px:
+"Madhya Pradesh — Pilot State"
+"January 2026 — Founded"
+"₹0 — Farmer Fees"
+Pill style:
+  background rgba(255,255,255,0.04)
+  border 1px solid rgba(255,255,255,0.1)
+  border-radius 20px
+  padding 8px 20px
+  font-size 13px
+  color rgba(255,255,255,0.5)
+  gap 12px
+
+Pills fade up together after rows,
+delay 0.8s
