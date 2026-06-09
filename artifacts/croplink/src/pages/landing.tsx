@@ -24,7 +24,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { BufferVisualizer } from "@/components/buffer-visualizer";
-import { EcosystemConnector } from "@/components/ecosystem-connector";
+import { TreeGrowth } from "@/components/tree-growth";
 
 export default function LandingPage() {
   return (
@@ -349,7 +349,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <EcosystemConnector />
+      <TreeGrowth />
 
       {/* Impact & Outcomes */}
       <section className="relative overflow-hidden" style={{ background: "#0d2818" }}>

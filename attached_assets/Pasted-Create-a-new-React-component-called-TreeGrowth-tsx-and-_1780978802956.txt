@@ -1,0 +1,169 @@
+Create a new React component called TreeGrowth.tsx and add it 
+to the landing page replacing the "Built for India's 
+Agricultural Ecosystem" section.
+
+CONCEPT:
+A scroll-driven SVG animation. A farmer plants a seed and 
+as the user scrolls, a tree grows with 4 branches — each 
+branch representing one layer of CropLink's ecosystem.
+
+SECTION SETUP:
+- Outer div: position relative, height 500vh
+- Sticky inner div: position sticky, top 0, height 100vh
+- Background: #0d2818
+- SVG: full width and height of sticky div, viewBox "0 0 1000 600"
+
+SCROLL LOGIC:
+useEffect with window scroll listener.
+Calculate progress 0 to 1:
+const el = sectionRef.current
+const top = el.getBoundingClientRect().top + window.scrollY
+const progress = (window.scrollY - top) / (el.offsetHeight - window.innerHeight)
+Clamp between 0 and 1.
+
+DEFINE THESE SCROLL STAGES:
+stage1: progress 0 to 0.15 — farmer walks in and bends down
+stage2: progress 0.15 to 0.25 — seed planted, trunk starts growing
+stage3: progress 0.25 to 0.45 — trunk fully grown, branch 1 grows left
+stage4: progress 0.45 to 0.60 — branch 2 grows right
+stage5: progress 0.60 to 0.75 — branch 3 grows left higher up
+stage6: progress 0.75 to 0.90 — branch 4 grows right higher up muted
+stage7: progress 0.90 to 1.0 — full tree glows, completion state
+
+HELPER FUNCTION:
+const stageProgress = (start, end) => 
+  Math.min(1, Math.max(0, (progress - start) / (end - start)))
+
+FARMER SILHOUETTE:
+Position: cx=500 cy=480
+Draw as simple SVG group — minimalist silhouette:
+- Body: rect x=492 y=430 width=16 height=40 rx=4 
+  fill=#D4A017 opacity tied to stage1
+- Head: circle cx=500 cy=425 r=10 fill=#D4A017
+- Arms: two lines from shoulders
+When stage1 < 0.5: farmer standing upright, translateY 0
+When stage1 >= 0.5: farmer bends — translateY 10px, rotate -20deg
+Animate with CSS transition 0.3s
+
+SEED:
+Small circle cx=500 cy=495 r=4 fill=#D4A017
+Appears when stage2 > 0 with opacity=stageProgress(0.15,0.22)
+Pulse animation when first appears: scale 1 to 1.5 to 1
+
+TRUNK:
+SVG line from x1=500 y1=495 to x2=500 y2=280
+Use stroke-dasharray and stroke-dashoffset to animate drawing
+Total length = 215
+stroke=#D4A017 strokeWidth=3
+dashOffset = 215 - (215 * stageProgress(0.22, 0.45))
+So trunk draws upward as scroll progresses
+
+BRANCH 1 — FPO Compatible (left, lower):
+Line from 500,380 to 350,300
+Length = 180
+Draws when stage3 progress > 0
+stroke=#D4A017 strokeWidth=2
+dashOffset = 180 - (180 * stageProgress(0.25, 0.45))
+
+Label appears when branch1 > 0.7:
+opacity = stageProgress(0.38, 0.45)
+Position: x=250 y=290
+Icon: small circle with person icon inside, 20px
+Title: "FPO Compatible" fill=white fontSize=18 fontWeight=bold
+Subtitle: "Farmer aggregation layer" fill=#D4A017 fontSize=13
+Stat: "50,000+ FPOs" fill=rgba(255,255,255,0.5) fontSize=12
+All text right-aligned toward the branch end
+
+Small leaf ellipse at branch tip:
+cx=345 cy=298 rx=12 ry=6 fill=#2D6A4F
+rotate -30deg
+appears with branch
+
+BRANCH 2 — Govt Scheme Ready (right, lower):
+Line from 500,360 to 660,285
+Length = 180
+stroke=#D4A017 strokeWidth=2
+dashOffset = 180 - (180 * stageProgress(0.45, 0.60))
+
+Label appears when branch2 > 0.7:
+opacity = stageProgress(0.55, 0.62)
+Position: x=670 y=278
+Title: "Govt Scheme Ready" fill=white fontSize=18 fontWeight=bold
+Subtitle: "NABARD & SFAC aligned" fill=#D4A017 fontSize=13
+Stat: "Zero friction" fill=rgba(255,255,255,0.5) fontSize=12
+Left-aligned from branch end
+
+Leaf at tip: cx=663 cy=283 rx=12 ry=6 fill=#2D6A4F rotate 30deg
+
+BRANCH 3 — Structured Contracts (left, higher):
+Line from 500,330 to 330,240
+Length = 190
+stroke=#D4A017 strokeWidth=2
+dashOffset = 190 - (190 * stageProgress(0.60, 0.75))
+
+Label:
+opacity = stageProgress(0.70, 0.77)
+Position: x=230 y=232
+Title: "Structured Contracts" fill=white fontSize=18 fontWeight=bold
+Subtitle: "Signed before sowing" fill=#D4A017 fontSize=13
+Stat: "Farmer-first terms" fill=rgba(255,255,255,0.5) fontSize=12
+
+Leaf: cx=326 cy=237 rx=12 ry=6 fill=#2D6A4F rotate -40deg
+
+BRANCH 4 — Escrow Payment (right, higher — MUTED):
+Line from 500,310 to 670,225
+Length = 190
+stroke=rgba(212,161,23,0.3) strokeWidth=2 MUTED
+dashOffset = 190 - (190 * stageProgress(0.75, 0.90))
+
+Label:
+opacity = stageProgress(0.83, 0.90) multiplied by 0.4 — keep muted
+Position: x=680 y=218
+Title: "Escrow Payment" fill=rgba(255,255,255,0.4) fontSize=18
+Subtitle: "Roadmap — Year 2" fill=rgba(212,161,23,0.3) fontSize=13
+Small badge: "COMING SOON" 
+  rect fill=rgba(255,255,255,0.06) rx=4
+  text fill=rgba(255,255,255,0.3) fontSize=10
+
+Leaf: cx=666 cy=222 rx=10 ry=5 
+  fill=#2D6A4F opacity=0.3
+
+COMPLETION STATE (stage7):
+When progress > 0.90:
+- All branches and trunk get a subtle gold glow effect
+  filter: drop-shadow(0 0 6px rgba(212,161,23,0.4))
+- Farmer silhouette translateY back to 0 — stands upright again
+- Small sparkle particles appear near tree top:
+  4 small circles cx near 500 cy near 260
+  animate outward in different directions
+  fill=#D4A017 r=3 opacity fades out
+
+SOIL LINE:
+SVG line x1=300 y1=495 x2=700 y2=495
+stroke=rgba(255,255,255,0.15) strokeWidth=1
+Always visible
+
+SECTION TITLE:
+Position: top 60px, centered
+"Built for India's Agricultural Ecosystem"
+Syne bold 36px white
+Fades in on mount: opacity 0 to 1 over 1s
+
+SCROLL HINT:
+When progress < 0.05:
+Small text at bottom center of sticky div
+"scroll to grow →" 
+fontSize=13 fill=rgba(255,255,255,0.3)
+Fades out when progress > 0.08
+
+MOBILE (under 768px):
+Switch to a static vertical list layout —
+4 items stacked, each with gold number, 
+title, subtitle. No scroll animation.
+Keep #0d2818 background.
+
+Use React useRef for section ref.
+Use useState for progress.
+Clean up scroll listener on unmount.
+No external libraries needed beyond 
+Framer Motion already installed.
