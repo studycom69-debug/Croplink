@@ -1,67 +1,113 @@
 import { useRef, useEffect, useState } from "react";
-import { motion } from "framer-motion";
 
-const GREEN = "#1B4332";
 const GOLD = "#D4A017";
+const GREEN = "#1B4332";
 const RED = "#ef4444";
 
-const LABELS = ["FARMERS REACHED", "FARMER COST", "CONTRACT TIMING", "PILOT STATE"];
-const LOCKED_VALUES = ["500", "₹0", "PRE", "MP"];
-const LOCKED_DESCS = [
-  "Pilot target in Madhya Pradesh, Year 1",
-  "Hidden fees for farmers — zero, always",
-  "Every contract signed before sowing",
-  "Madhya Pradesh — proving the model",
+const CARDS = [
+  {
+    label: "FARMERS REACHED",
+    chaosValues: ["247", "891", "034", "562", "128"],
+    lockedValue: "500",
+    description: "Pilot target — Madhya Pradesh, Year 1",
+    lockAt: 0.35,
+  },
+  {
+    label: "FARMER COST",
+    chaosValues: ["₹43", "₹71", "₹28", "₹56", "₹19"],
+    lockedValue: "₹0",
+    description: "Hidden fees for farmers — zero, always",
+    lockAt: 0.50,
+  },
+  {
+    label: "CONTRACT TIMING",
+    chaosValues: ["POST", "LATE", "AFTER", "???", "WHEN"],
+    lockedValue: "PRE",
+    description: "Every contract signed before sowing",
+    lockAt: 0.65,
+  },
+  {
+    label: "PILOT STATE",
+    chaosValues: ["UP", "MH", "RJ", "KA", "GJ"],
+    lockedValue: "MP",
+    description: "Madhya Pradesh — proving the model",
+    lockAt: 0.78,
+  },
 ];
-const LOCK_AT = [0.32, 0.48, 0.62, 0.76];
-
-function randomChaos(i: number) {
-  if (i === 0) return String(Math.floor(Math.random() * 999));
-  if (i === 1) return `₹${Math.floor(Math.random() * 89) + 10}`;
-  if (i === 2) return ["POST", "AFTER", "LATE", "???"][Math.floor(Math.random() * 4)];
-  return ["??", "UP", "MH", "RJ", "KA"][Math.floor(Math.random() * 5)];
-}
 
 interface CardProps {
-  idx: number;
-  locked: boolean;
-  pulsing: boolean;
-  chaosVal: string;
-  shake: number;
+  label: string;
+  chaosValues: string[];
+  lockedValue: string;
+  description: string;
+  isLocked: boolean;
 }
 
-function Card({ idx, locked, pulsing, chaosVal, shake }: CardProps) {
-  const displayVal = locked ? LOCKED_VALUES[idx] : chaosVal;
+function Card({ label, chaosValues, lockedValue, description, isLocked }: CardProps) {
+  const [chaosIdx, setChaosIdx] = useState(0);
+  const [shake, setShake] = useState(0);
+  const [pulsing, setPulsing] = useState(false);
+  const prevLocked = useRef(false);
+
+  // Chaos cycling
+  useEffect(() => {
+    if (isLocked) return;
+    const id = setInterval(() => {
+      setChaosIdx(i => (i + 1) % chaosValues.length);
+    }, 80);
+    return () => clearInterval(id);
+  }, [isLocked, chaosValues]);
+
+  // Shake
+  useEffect(() => {
+    if (isLocked) {
+      setShake(0);
+      return;
+    }
+    const id = setInterval(() => {
+      setShake((Math.random() - 0.5) * 4);
+    }, 200);
+    return () => clearInterval(id);
+  }, [isLocked]);
+
+  // Lock pulse
+  useEffect(() => {
+    if (isLocked && !prevLocked.current) {
+      setPulsing(true);
+      setTimeout(() => setPulsing(false), 400);
+    }
+    prevLocked.current = isLocked;
+  }, [isLocked]);
+
+  const displayVal = isLocked ? lockedValue : chaosValues[chaosIdx];
 
   return (
     <div
       style={{
         borderRadius: 16,
         padding: "28px 24px",
-        transform: `translateX(${locked ? 0 : shake}px) scale(${pulsing ? 1.03 : 1})`,
-        transition: locked
-          ? "background 0.5s, border 0.5s, box-shadow 0.5s, transform 0.3s"
-          : "transform 0.1s",
-        background: locked ? "rgba(212,161,23,0.08)" : "rgba(239,68,68,0.06)",
-        border: locked
-          ? "1px solid rgba(212,161,23,0.4)"
+        transition: "background 0.5s cubic-bezier(0.34,1.56,0.64,1), border 0.5s, box-shadow 0.5s, transform 0.5s cubic-bezier(0.34,1.56,0.64,1)",
+        background: isLocked ? GREEN : "rgba(239,68,68,0.06)",
+        border: isLocked
+          ? "1px solid rgba(212,161,23,0.35)"
           : "1px solid rgba(239,68,68,0.2)",
-        boxShadow: locked ? "0 0 30px rgba(212,161,23,0.1)" : "none",
+        boxShadow: isLocked ? "0 12px 40px rgba(27,67,50,0.25)" : "none",
+        transform: `translateX(${isLocked ? 0 : shake}px) scale(${pulsing ? 1.04 : 1})`,
       }}
     >
       {/* Top row */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 0 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
         <span
           style={{
             fontSize: 10,
             letterSpacing: "2px",
             textTransform: "uppercase",
-            color: locked ? GOLD : "rgba(239,68,68,0.6)",
             fontWeight: 700,
+            color: isLocked ? "rgba(212,161,23,0.8)" : "rgba(239,68,68,0.6)",
             transition: "color 0.5s",
           }}
         >
-          {LABELS[idx]}
+          {label}
         </span>
         <span
           style={{
@@ -70,13 +116,15 @@ function Card({ idx, locked, pulsing, chaosVal, shake }: CardProps) {
             padding: "3px 8px",
             borderRadius: 10,
             fontWeight: 700,
-            border: locked ? "1px solid rgba(212,161,23,0.4)" : "1px solid rgba(239,68,68,0.3)",
-            background: locked ? "rgba(212,161,23,0.15)" : "rgba(239,68,68,0.1)",
-            color: locked ? GOLD : "rgba(239,68,68,0.7)",
+            flexShrink: 0,
+            marginLeft: 8,
+            background: isLocked ? "rgba(212,161,23,0.15)" : "rgba(239,68,68,0.1)",
+            border: isLocked ? "1px solid rgba(212,161,23,0.35)" : "1px solid rgba(239,68,68,0.25)",
+            color: isLocked ? GOLD : "rgba(239,68,68,0.7)",
             transition: "all 0.5s",
           }}
         >
-          {locked ? "LOCKED IN" : "UNCERTAIN"}
+          {isLocked ? "LOCKED IN" : "UNCERTAIN"}
         </span>
       </div>
 
@@ -85,12 +133,12 @@ function Card({ idx, locked, pulsing, chaosVal, shake }: CardProps) {
         style={{
           fontFamily: "'Syne', sans-serif",
           fontWeight: 700,
-          fontSize: "clamp(40px, 5vw, 52px)",
+          fontSize: "clamp(44px, 5vw, 56px)",
           lineHeight: 1,
-          margin: "12px 0 8px",
-          color: locked ? GOLD : RED,
+          margin: "14px 0 10px",
+          color: isLocked ? GOLD : RED,
           transition: "color 0.5s",
-          minHeight: 56,
+          minHeight: 60,
         }}
       >
         {displayVal}
@@ -100,29 +148,26 @@ function Card({ idx, locked, pulsing, chaosVal, shake }: CardProps) {
       <div
         style={{
           fontSize: 13,
-          color: locked ? "rgba(27,67,50,0.6)" : "rgba(27,67,50,0.3)",
+          lineHeight: 1.5,
+          color: isLocked ? "rgba(255,255,255,0.65)" : "rgba(239,68,68,0.3)",
           transition: "color 0.5s",
-          minHeight: 18,
+          minHeight: 20,
         }}
       >
-        {locked ? LOCKED_DESCS[idx] : "— — —"}
+        {isLocked ? description : "— — —"}
       </div>
     </div>
   );
 }
 
+type SweepPhase = "hidden" | "sweeping" | "fading";
+
 export function StatColumns() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const flashedRef = useRef(false);
-
-  const [progress, setProgress] = useState(0);
-  const [chaosValues, setChaosValues] = useState(() => LABELS.map((_, i) => randomChaos(i)));
-  const [shakeOffsets, setShakeOffsets] = useState([0, 0, 0, 0]);
-  const [lockedCards, setLockedCards] = useState([false, false, false, false]);
-  const [pulsing, setPulsing] = useState([false, false, false, false]);
+  const [p, setP] = useState(0);
   const [flashOpacity, setFlashOpacity] = useState(0);
-  const [sweepLine, setSweepLine] = useState(false);
-  const [subtitle, setSubtitle] = useState("The mandi gave farmers chaos.");
+  const [sweepPhase, setSweepPhase] = useState<SweepPhase>("hidden");
 
   // Scroll progress
   useEffect(() => {
@@ -130,77 +175,65 @@ export function StatColumns() {
       const el = sectionRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
-      const sectionScrollable = el.offsetHeight - window.innerHeight;
-      const scrolled = Math.max(0, -rect.top);
-      const p = Math.min(1, scrolled / sectionScrollable);
-      setProgress(p);
+      const sectionTop = window.scrollY + rect.top;
+      const progress = (window.scrollY - sectionTop) /
+        (el.offsetHeight - window.innerHeight);
+      setP(Math.min(1, Math.max(0, progress)));
     }
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const isFlashed = progress >= 0.25;
-
-  // Chaos flickering
+  // Flash + sweep trigger (once at p >= 0.28)
   useEffect(() => {
-    if (isFlashed) return;
-    const id = setInterval(() => {
-      setChaosValues(LABELS.map((_, i) => randomChaos(i)));
-    }, 80);
-    return () => clearInterval(id);
-  }, [isFlashed]);
-
-  // Shake
-  useEffect(() => {
-    if (isFlashed) {
-      setShakeOffsets([0, 0, 0, 0]);
-      return;
-    }
-    const id = setInterval(() => {
-      setShakeOffsets(LABELS.map(() => (Math.random() - 0.5) * 4));
-    }, 200);
-    return () => clearInterval(id);
-  }, [isFlashed]);
-
-  // Flash trigger (once)
-  useEffect(() => {
-    if (progress >= 0.25 && !flashedRef.current) {
+    if (p >= 0.28 && !flashedRef.current) {
       flashedRef.current = true;
-      setSubtitle("CropLink gives them certainty.");
-      setFlashOpacity(0.15);
-      setSweepLine(true);
+      setFlashOpacity(0.2);
       setTimeout(() => setFlashOpacity(0), 100);
+      setSweepPhase("sweeping");
+      setTimeout(() => setSweepPhase("fading"), 500);
+      setTimeout(() => setSweepPhase("hidden"), 800);
     }
-  }, [progress]);
+  }, [p]);
 
-  // Card locking
-  useEffect(() => {
-    setLockedCards(prev => {
-      const next = LOCK_AT.map(t => progress >= t);
-      next.forEach((locked, i) => {
-        if (locked && !prev[i]) {
-          // pulse this card
-          setPulsing(p => { const n = [...p]; n[i] = true; return n; });
-          setTimeout(() => setPulsing(p => { const n = [...p]; n[i] = false; return n; }), 300);
-        }
-      });
-      return next;
-    });
-  }, [progress]);
+  const isFlashed = p >= 0.28;
+  const titleOpacity = Math.min(1, p / 0.04);
+  const titleY = titleOpacity < 1 ? 20 * (1 - titleOpacity) : 0;
+  const bottomOpacity = p > 0.88 ? Math.min(1, (p - 0.88) / 0.08) : 0;
+  const bottomY = bottomOpacity < 1 ? 20 * (1 - bottomOpacity) : 0;
 
-  const allLocked = lockedCards.every(Boolean);
+  const sweepStyle: React.CSSProperties = {
+    position: "absolute",
+    top: "50%",
+    left: 0,
+    height: 1,
+    background: `linear-gradient(to right, transparent, ${GOLD}, ${GOLD}, transparent)`,
+    pointerEvents: "none",
+    zIndex: 15,
+    ...(sweepPhase === "hidden" && { width: 0, opacity: 0 }),
+    ...(sweepPhase === "sweeping" && {
+      width: "100%",
+      opacity: 1,
+      transition: "width 0.5s ease",
+    }),
+    ...(sweepPhase === "fading" && {
+      width: "100%",
+      opacity: 0,
+      transition: "opacity 0.3s ease",
+    }),
+  };
 
   return (
     <>
       {/* Wave from dark green above */}
-      <div style={{ position: "relative", background: "#0d2818", lineHeight: 0 }}>
+      <div style={{ background: "#0d2818", lineHeight: 0 }}>
         <svg viewBox="0 0 1440 90" preserveAspectRatio="none" style={{ width: "100%", height: 90, display: "block" }}>
           <path d="M0,0 C360,90 720,20 1080,70 C1260,90 1380,50 1440,60 L1440,0 Z" fill="#F8F4EE" />
         </svg>
       </div>
 
-      {/* Scroll section */}
+      {/* 500vh scroll section */}
       <div ref={sectionRef} style={{ height: "500vh", position: "relative", background: "#F8F4EE" }}>
         <div
           style={{
@@ -211,7 +244,7 @@ export function StatColumns() {
             flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
-            gap: 40,
+            gap: 32,
             overflow: "hidden",
           }}
         >
@@ -223,109 +256,99 @@ export function StatColumns() {
               background: GOLD,
               opacity: flashOpacity,
               pointerEvents: "none",
-              zIndex: 10,
-              transition: flashOpacity === 0 ? "opacity 0.4s ease" : "none",
+              zIndex: 20,
+              transition: flashOpacity === 0 ? "opacity 0.5s ease" : "none",
             }}
           />
 
           {/* Sweep line */}
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: sweepLine ? 1 : 0 }}
-            transition={{ duration: 0.6, ease: "easeInOut" }}
-            style={{
-              position: "absolute",
-              left: 0,
-              top: "50%",
-              width: "100%",
-              height: 2,
-              background: GOLD,
-              transformOrigin: "left",
-              zIndex: 20,
-              pointerEvents: "none",
-            }}
-          />
+          <div style={sweepStyle} />
 
           {/* Title */}
-          <div style={{ textAlign: "center", zIndex: 5 }}>
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: progress >= 0.02 ? 1 : 0, y: progress >= 0.02 ? 0 : 20 }}
-              transition={{ duration: 0.6 }}
+          <div
+            style={{
+              textAlign: "center",
+              opacity: titleOpacity,
+              transform: `translateY(${titleY}px)`,
+              transition: "opacity 0.4s, transform 0.4s",
+              zIndex: 5,
+            }}
+          >
+            <div
               style={{
                 fontFamily: "'Syne', sans-serif",
                 fontWeight: 700,
                 fontSize: "clamp(24px, 4vw, 40px)",
                 color: GREEN,
-                margin: "0 0 10px",
+                marginBottom: 8,
               }}
             >
               What We're Building Toward
-            </motion.h2>
-            <p
+            </div>
+            <div
               style={{
                 fontSize: 16,
-                color: isFlashed ? GREEN : "rgba(239,68,68,0.55)",
-                fontFamily: "sans-serif",
-                margin: 0,
-                transition: "color 0.5s",
+                fontFamily: "'DM Sans', sans-serif",
+                color: isFlashed ? GREEN : "rgba(239,68,68,0.7)",
+                transition: "color 0.6s",
               }}
             >
-              {subtitle}
-            </p>
+              {isFlashed
+                ? "CropLink gives them certainty."
+                : "The mandi gave farmers chaos."}
+            </div>
           </div>
 
           {/* Card grid */}
           <div
             style={{
-              maxWidth: 720,
-              width: "100%",
-              padding: "0 20px",
               display: "grid",
               gridTemplateColumns: "repeat(2, 1fr)",
-              gap: 16,
-              position: "relative",
+              gap: 14,
+              maxWidth: 680,
+              width: "90%",
               zIndex: 5,
-              outline: allLocked ? "1px solid rgba(212,161,23,0.3)" : "1px solid transparent",
-              borderRadius: 20,
-              transition: "outline 0.6s, border-radius 0.6s",
             }}
           >
-            {LABELS.map((_, i) => (
+            {CARDS.map((card, i) => (
               <Card
                 key={i}
-                idx={i}
-                locked={lockedCards[i]}
-                pulsing={pulsing[i]}
-                chaosVal={chaosValues[i]}
-                shake={shakeOffsets[i]}
+                label={card.label}
+                chaosValues={card.chaosValues}
+                lockedValue={card.lockedValue}
+                description={card.description}
+                isLocked={p > card.lockAt}
               />
             ))}
           </div>
 
-          {/* Bottom text after all locked */}
-          <motion.p
-            animate={{ opacity: allLocked ? 1 : 0, y: allLocked ? 0 : 12 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
+          {/* Bottom text */}
+          <div
             style={{
-              fontFamily: "'Playfair Display', Georgia, serif",
-              fontStyle: "italic",
-              fontSize: 18,
-              color: "rgba(27,67,50,0.6)",
+              opacity: bottomOpacity,
+              transform: `translateY(${bottomY}px)`,
+              transition: "opacity 0.4s, transform 0.4s",
               textAlign: "center",
-              margin: 0,
               zIndex: 5,
-              maxWidth: 440,
-              lineHeight: 1.6,
+              pointerEvents: bottomOpacity < 0.1 ? "none" : "auto",
             }}
           >
-            Built on certainty. Before the seed goes in the ground.
-          </motion.p>
+            <p
+              style={{
+                fontFamily: "'Playfair Display', Georgia, serif",
+                fontStyle: "italic",
+                fontSize: 18,
+                color: GREEN,
+                margin: 0,
+                lineHeight: 1.6,
+              }}
+            >
+              Built on certainty. Before the seed goes in the ground.
+            </p>
+          </div>
 
           {/* Scroll hint */}
-          <motion.div
-            animate={{ opacity: progress < 0.05 ? 1 : 0 }}
-            transition={{ duration: 0.4 }}
+          <div
             style={{
               position: "absolute",
               bottom: 48,
@@ -333,12 +356,14 @@ export function StatColumns() {
               color: "rgba(27,67,50,0.3)",
               letterSpacing: "2px",
               textTransform: "uppercase",
+              opacity: p > 0.06 ? 0 : 1,
+              transition: "opacity 0.4s",
               pointerEvents: "none",
               zIndex: 5,
             }}
           >
             scroll to see the shift →
-          </motion.div>
+          </div>
         </div>
       </div>
     </>

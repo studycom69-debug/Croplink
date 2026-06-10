@@ -1,0 +1,200 @@
+Completely rewrite the "What We're Building 
+Toward" section from scratch.
+
+SECTION:
+Background: #F8F4EE
+Height: 500vh
+Position: relative
+
+STICKY DIV:
+Position: sticky, top: 0
+Height: 100vh
+Display: flex
+Flex-direction: column
+Align-items: center
+Justify-content: center
+Gap: 32px
+Overflow: hidden
+
+SCROLL LOGIC:
+useRef on outer section div
+useEffect with window scroll listener
+const rect = sectionRef.current.getBoundingClientRect()
+const sectionTop = window.scrollY + rect.top  
+const progress = (window.scrollY - sectionTop) / 
+  (sectionRef.current.offsetHeight - window.innerHeight)
+const p = Math.min(1, Math.max(0, progress))
+useState for p, update on scroll
+
+PHASES:
+Phase 1: p 0.00 to 0.28 — CHAOS
+Phase 2: p 0.28 — FLASH TRANSITION  
+Phase 3: p 0.28 to 0.90 — LOCK IN one by one
+Phase 4: p 0.90+ — COMPLETE
+
+TITLE:
+"What We're Building Toward"
+Syne bold 40px #1B4332
+Text-align center
+Opacity: Math.min(1, p/0.04)
+Transform: translateY from 20px to 0
+
+SUBTITLE:
+Phase 1: "The mandi gave farmers chaos."
+Phase 3+: "CropLink gives them certainty."
+Font-size 16px
+Phase 1 color: rgba(239,68,68,0.7)
+Phase 3 color: #1B4332
+Font-family: DM Sans
+Smooth color transition 0.6s
+
+FLASH OVERLAY:
+Position absolute, inset 0
+Background: #D4A017
+Pointer-events: none
+Z-index: 20
+Opacity: 0 normally
+At exactly p === 0.28 spike to 0.2 
+then fade to 0 over 0.5s
+Trigger with useEffect watching p
+
+SWEEP LINE:
+At p > 0.28:
+Position absolute
+Top: 50%
+Left: 0
+Height: 1px  
+Background: linear-gradient(
+  to right,
+  transparent,
+  #D4A017,
+  #D4A017,
+  transparent
+)
+Width animates from 0 to 100%
+Duration: 0.5s ease
+Then fades out opacity to 0 over 0.3s
+after reaching full width
+
+GRID:
+Display: grid
+Grid-template-columns: 1fr 1fr
+Gap: 14px
+Max-width: 680px
+Width: 90%
+
+CARD COMPONENT:
+Takes props: label, chaosValues, 
+lockedValue, description, isLocked, 
+delay
+
+CHAOS STATE styling:
+Background: rgba(239,68,68,0.06)
+Border: 1px solid rgba(239,68,68,0.2)
+Border-radius: 16px
+Padding: 28px 24px
+Opacity: 1
+Transform: none
+
+Add shake when in chaos:
+Use useEffect with setInterval 200ms
+Random translateX between -2px and 2px
+Clear interval when locked
+
+LOCKED STATE styling:
+Background: #1B4332
+Border: 1px solid rgba(212,161,23,0.35)
+Border-radius: 16px
+Padding: 28px 24px
+Box-shadow: 0 12px 40px rgba(27,67,50,0.25)
+Transform: scale 1 → 1.04 → 1 on lock
+Transition: all 0.5s cubic-bezier(0.34,1.56,0.64,1)
+
+CARD INNER LAYOUT:
+
+Top row: flex space-between align-items flex-start
+
+Label text:
+Chaos: font-size 10px letter-spacing 2px
+  text-transform uppercase
+  color rgba(239,68,68,0.6)
+Locked: color rgba(212,161,23,0.8)
+
+Badge:
+Chaos: "UNCERTAIN"
+  background rgba(239,68,68,0.1)
+  border 1px solid rgba(239,68,68,0.25)
+  color rgba(239,68,68,0.7)
+  font-size 9px letter-spacing 1px
+  padding 3px 8px border-radius 10px
+Locked: "LOCKED IN"
+  background rgba(212,161,23,0.15)
+  border 1px solid rgba(212,161,23,0.35)
+  color #D4A017
+  Same sizing
+
+Big number/text:
+Font-size 56px Syne bold line-height 1
+Margin: 14px 0 10px
+Chaos: color #ef4444
+  flickering value from chaosValues array
+  setInterval 80ms random pick
+Locked: color #D4A017
+  shows lockedValue
+  stop interval
+
+Description line:
+Font-size 13px line-height 1.5
+Chaos: "— — —" rgba(239,68,68,0.3)
+Locked: actual text rgba(255,255,255,0.65)
+
+FOUR CARDS data:
+
+Card 1:
+Label: "FARMERS REACHED"
+ChaosValues: ["247","891","034","562","128"]
+LockedValue: "500"
+Description: "Pilot target — Madhya Pradesh, Year 1"
+Locks at: p > 0.35
+
+Card 2:
+Label: "FARMER COST"
+ChaosValues: ["₹43","₹71","₹28","₹56","₹19"]
+LockedValue: "₹0"
+Description: "Hidden fees for farmers — zero, always"
+Locks at: p > 0.50
+
+Card 3:
+Label: "CONTRACT TIMING"
+ChaosValues: ["POST","LATE","AFTER","???","WHEN"]
+LockedValue: "PRE"
+Description: "Every contract signed before sowing"
+Locks at: p > 0.65
+
+Card 4:
+Label: "PILOT STATE"
+ChaosValues: ["UP","MH","RJ","KA","GJ"]
+LockedValue: "MP"
+Description: "Madhya Pradesh — proving the model"
+Locks at: p > 0.78
+
+BOTTOM TEXT:
+Appears at p > 0.88
+Opacity: Math.min(1, (p-0.88)/0.08)
+"Built on certainty. Before the seed 
+goes in the ground."
+Playfair Display italic 18px
+#1B4332 text-align center
+Transform: translateY 20px to 0
+
+SCROLL HINT:
+Bottom of sticky div
+"scroll to see the shift →"
+Font-size 11px rgba(27,67,50,0.3)
+Letter-spacing 2px uppercase
+Opacity fades out when p > 0.06
+
+MOBILE under 768px:
+Single column grid
+Number font-size 44px
+All animations same
