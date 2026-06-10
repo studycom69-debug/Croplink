@@ -1,0 +1,187 @@
+Replace "What We're Building Toward" section 
+with this scroll-driven price lock animation.
+
+SECTION:
+Background: #F8F4EE warm off-white
+Height: 500vh
+Position: relative
+
+STICKY inner div:
+Position: sticky, top: 0
+Height: 100vh
+Display: flex, flex-direction: column
+Align-items: center, justify-content: center
+Gap: 40px
+Overflow: hidden
+
+BACKGROUND FLASH ELEMENT:
+Position absolute, inset 0
+Background: #D4A017
+Opacity: 0
+Pointer-events: none
+z-index: 10
+This flashes briefly at the transition moment
+
+TOP TEXT:
+"What We're Building Toward"
+Syne bold 40px #1B4332
+Text-align center
+Opacity animates in at progress 0.02
+
+Subtitle below:
+"The mandi gave farmers chaos."
+16px rgba(27,67,50,0.5)
+font-family sans-serif
+Transition to "CropLink gives them certainty."
+at the flash moment
+
+FOUR CARDS in 2x2 grid:
+Max-width 720px centered
+Gap 16px
+
+Each card:
+Border-radius 16px
+Padding 28px 24px
+Transition all 0.5s
+
+CHAOS STATE (before flash):
+Background: rgba(239,68,68,0.06)
+Border: 1px solid rgba(239,68,68,0.2)
+
+LOCKED STATE (after flash):
+Background: rgba(212,161,23,0.08)
+Border: 1px solid rgba(212,161,23,0.4)
+Box-shadow: 0 0 30px rgba(212,161,23,0.1)
+
+Each card has:
+
+Top row: flex, space-between
+Left: card label 10px uppercase 
+  letter-spacing 2px
+  Chaos state: rgba(239,68,68,0.6)
+  Locked state: #D4A017
+Right: status badge
+  Chaos state: 
+    background rgba(239,68,68,0.1)
+    border rgba(239,68,68,0.3)
+    text "UNCERTAIN" rgba(239,68,68,0.7)
+    font-size 9px letter-spacing 1px
+    padding 3px 8px border-radius 10px
+  Locked state:
+    background rgba(212,161,23,0.15)
+    border rgba(212,161,23,0.4)
+    text "LOCKED IN" #D4A017
+
+Big number:
+Font-size 52px Syne bold
+Line-height 1
+Margin: 12px 0 8px
+Chaos state: color #ef4444
+  Randomly flickers between values
+Locked state: color #D4A017
+  Shows final locked value
+
+Card description below number:
+Font-size 13px
+Chaos state: rgba(27,67,50,0.3) 
+  text "— — —"
+Locked state: rgba(27,67,50,0.6)
+  Shows actual description
+
+CARD CONTENT:
+
+Card 1:
+Label: "FARMERS REACHED"
+Chaos number: random 0-999
+Locked number: "500"
+Locked description: 
+  "Pilot target in Madhya Pradesh, Year 1"
+
+Card 2:
+Label: "FARMER COST"
+Chaos number: random ₹10-₹99
+Locked number: "₹0"
+Locked description:
+  "Hidden fees for farmers — zero, always"
+
+Card 3:
+Label: "CONTRACT TIMING"
+Chaos text: random from 
+  ["POST","AFTER","LATE","???"]
+Locked text: "PRE"
+Locked description:
+  "Every contract signed before sowing"
+
+Card 4:
+Label: "PILOT STATE"
+Chaos text: random from
+  ["??","UP","MH","RJ","KA"]
+Locked text: "MP"
+Locked description:
+  "Madhya Pradesh — proving the model"
+
+SCROLL LOGIC:
+Calculate progress 0 to 1 using
+sectionRef, window.scrollY
+
+PHASE 1 — progress 0 to 0.25:
+All 4 cards visible in chaos state
+Numbers flickering every 80ms
+Subtitle shows "The mandi gave farmers chaos."
+Cards have subtle shake animation:
+  random translateX ±2px every 200ms
+
+PHASE 2 — progress hits 0.25:
+THE FLASH MOMENT:
+  Background flash div opacity spikes 
+  to 0.15 then fades to 0 over 0.4s
+  All card shaking stops instantly
+  Subtitle transitions to 
+  "CropLink gives them certainty."
+  color changes from red tint to #1B4332
+  A horizontal line sweeps left to right
+  across the full width of the section:
+    height 2px color #D4A017
+    animates from width 0 to 100vw
+    duration 0.6s ease-in-out
+    position absolute at vertical center
+
+PHASE 3 — cards lock in one by one:
+Card 1 locks at progress 0.32
+Card 2 locks at progress 0.48
+Card 3 locks at progress 0.62
+Card 4 locks at progress 0.76
+
+Each card lock:
+  Stop its number flickering
+  Show final locked value
+  Transition to locked styles
+  Brief scale: 1 → 1.03 → 1 over 0.3s
+  Box shadow pulses once
+
+PHASE 4 — progress 0.85+:
+All cards locked and glowing
+A thin gold border appears around
+entire 2x2 grid, animating in
+Border-radius 20px
+Border 1px solid rgba(212,161,23,0.3)
+
+Bottom text fades in:
+"Built on certainty. Before the seed 
+goes in the ground."
+Playfair Display italic 18px 
+rgba(27,67,50,0.6)
+Text-align center
+
+SCROLL HINT:
+When progress < 0.05:
+"scroll to see the shift →"
+Position absolute bottom 48px
+Font-size 11px rgba(27,67,50,0.3)
+Letter-spacing 2px uppercase
+Fades out after progress 0.08
+
+MOBILE under 768px:
+Single column grid
+Reduce number font-size to 40px
+Keep all animations same

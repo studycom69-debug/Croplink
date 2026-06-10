@@ -354,17 +354,7 @@ export default function LandingPage() {
       <TreeGrowth />
 
       {/* Impact & Outcomes */}
-      <section className="relative overflow-hidden" style={{ background: "#F8F4EE" }}>
-        {/* Top wave — #F8F4EE flowing in from the dark green ecosystem section above */}
-        <div style={{ position: "absolute", top: 0, left: 0, right: 0, lineHeight: 0, zIndex: 1 }}>
-          <svg viewBox="0 0 1440 90" preserveAspectRatio="none" style={{ width: "100%", height: 90, display: "block" }}>
-            <path d="M0,0 C360,90 720,20 1080,70 C1260,90 1380,50 1440,60 L1440,0 Z" fill="#F8F4EE" />
-          </svg>
-        </div>
-        <div style={{ position: "relative", zIndex: 2 }}>
-          <StatColumns />
-        </div>
-      </section>
+      <StatColumns />
 
       {/* CTA */}
       <section className="py-24 bg-primary/5">
