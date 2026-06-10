@@ -12,7 +12,7 @@ const labelCap: React.CSSProperties = {
   marginBottom: 6,
 };
 
-const title: React.CSSProperties = {
+const titleStyle: React.CSSProperties = {
   fontFamily: "'Syne', sans-serif",
   fontWeight: 700,
   fontSize: 26,
@@ -20,31 +20,25 @@ const title: React.CSSProperties = {
   lineHeight: 1.2,
 };
 
-const body: React.CSSProperties = {
+const bodyStyle: React.CSSProperties = {
   fontSize: 13,
   color: "rgba(27,67,50,0.5)",
   marginTop: 6,
   lineHeight: 1.6,
 };
 
-const springLeft = (delay: number) => ({
-  initial: { opacity: 0, x: -50 },
-  whileInView: { opacity: 1, x: 0 },
-  viewport: { once: true as const, margin: "-60px" },
-  transition: { type: "spring" as const, stiffness: 90, damping: 18, delay },
-});
-
-const springRight = (delay: number) => ({
-  initial: { opacity: 0, x: 50 },
-  whileInView: { opacity: 1, x: 0 },
-  viewport: { once: true as const, margin: "-60px" },
-  transition: { type: "spring" as const, stiffness: 90, damping: 18, delay },
+const pointAnim = (delay: number) => ({
+  initial: { opacity: 0, y: 20 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true as const, margin: "-100px" },
+  transition: { type: "spring" as const, stiffness: 80, damping: 18, delay },
 });
 
 export function StatColumns() {
   return (
     <div style={{ padding: "100px 24px", background: "#F8F4EE" }}>
-      {/* Header row */}
+
+      {/* Header row — title left, description right */}
       <div
         style={{
           maxWidth: 900,
@@ -56,10 +50,10 @@ export function StatColumns() {
         }}
       >
         <motion.h2
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
+          transition={{ type: "spring", stiffness: 80, damping: 18 }}
           style={{
             fontFamily: "'Syne', sans-serif",
             fontWeight: 700,
@@ -73,10 +67,10 @@ export function StatColumns() {
           What We're Building Toward
         </motion.h2>
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
+          transition={{ type: "spring", stiffness: 80, damping: 18, delay: 0.1 }}
           style={{
             fontSize: 14,
             color: "rgba(27,67,50,0.55)",
@@ -102,25 +96,31 @@ export function StatColumns() {
         }}
       >
         {/* LEFT COLUMN */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 48, textAlign: "right" }}>
-          <motion.div {...springLeft(0)}>
-            <div style={labelCap}>Pilot Target</div>
-            <div style={title}>500 Farmers</div>
-            <div style={body}>Wheat and soybean farmers in Madhya Pradesh, Year 1.</div>
-          </motion.div>
-          <motion.div {...springLeft(0.1)}>
-            <div style={labelCap}>For Farmers, Always</div>
-            <div style={title}>₹0 Hidden Fees</div>
-            <div style={body}>CropLink charges only the buyer. Farmers pay nothing. Ever.</div>
-          </motion.div>
-        </div>
-
-        {/* CENTER COLUMN — wheat SVG */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.85 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ type: "spring", stiffness: 90, damping: 18, delay: 0.05 }}
+          initial={{ opacity: 0, x: -60 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ type: "spring", stiffness: 80, damping: 18 }}
+          style={{ display: "flex", flexDirection: "column", gap: 48, textAlign: "right" }}
+        >
+          <motion.div {...pointAnim(0.05)}>
+            <div style={labelCap}>Pilot Target</div>
+            <div style={titleStyle}>500 Farmers</div>
+            <div style={bodyStyle}>Wheat and soybean farmers in Madhya Pradesh, Year 1.</div>
+          </motion.div>
+          <motion.div {...pointAnim(0.2)}>
+            <div style={labelCap}>For Farmers, Always</div>
+            <div style={titleStyle}>₹0 Hidden Fees</div>
+            <div style={bodyStyle}>CropLink charges only the buyer. Farmers pay nothing. Ever.</div>
+          </motion.div>
+        </motion.div>
+
+        {/* CENTER — wheat + connector lines */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8, y: 20 }}
+          whileInView={{ opacity: 1, scale: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ type: "spring", stiffness: 80, damping: 16, delay: 0.05 }}
           style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "center" }}
         >
           {/* Glow circle */}
@@ -138,21 +138,34 @@ export function StatColumns() {
             }}
           />
 
-          {/* Connector lines — left and right at 38% and 68% height */}
-          {[38, 68].map((pct) => (
-            <div
+          {/* Animated connector lines via SVG pathLength */}
+          {[38, 68].map((pct, i) => (
+            <svg
               key={pct}
               style={{
                 position: "absolute",
                 left: -420,
-                right: -420,
+                width: 840,
                 top: `${pct}%`,
-                height: 1,
-                background:
-                  "repeating-linear-gradient(to right, rgba(212,161,23,0.25) 0px, rgba(212,161,23,0.25) 4px, transparent 4px, transparent 8px)",
+                height: 2,
+                overflow: "visible",
                 pointerEvents: "none",
               }}
-            />
+              viewBox="0 0 840 2"
+              preserveAspectRatio="none"
+            >
+              <motion.line
+                x1="0" y1="1" x2="840" y2="1"
+                stroke="rgba(212,161,23,0.3)"
+                strokeWidth="1"
+                strokeDasharray="4 4"
+                strokeLinecap="round"
+                initial={{ pathLength: 0 }}
+                whileInView={{ pathLength: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 + i * 0.1 }}
+              />
+            </svg>
           ))}
 
           {/* Wheat SVG */}
@@ -173,18 +186,24 @@ export function StatColumns() {
         </motion.div>
 
         {/* RIGHT COLUMN */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 48, textAlign: "left" }}>
-          <motion.div {...springRight(0)}>
+        <motion.div
+          initial={{ opacity: 0, x: 60 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ type: "spring", stiffness: 80, damping: 18, delay: 0.1 }}
+          style={{ display: "flex", flexDirection: "column", gap: 48, textAlign: "left" }}
+        >
+          <motion.div {...pointAnim(0.15)}>
             <div style={labelCap}>Every Contract</div>
-            <div style={title}>100% Pre-harvest</div>
-            <div style={body}>Price agreed before sowing. No post-harvest renegotiation. Ever.</div>
+            <div style={titleStyle}>100% Pre-harvest</div>
+            <div style={bodyStyle}>Price agreed before sowing. No post-harvest renegotiation. Ever.</div>
           </motion.div>
-          <motion.div {...springRight(0.1)}>
+          <motion.div {...pointAnim(0.3)}>
             <div style={labelCap}>Pilot State</div>
-            <div style={title}>Madhya Pradesh</div>
-            <div style={body}>Starting local, proving the model, then scaling across India.</div>
+            <div style={titleStyle}>Madhya Pradesh</div>
+            <div style={bodyStyle}>Starting local, proving the model, then scaling across India.</div>
           </motion.div>
-        </div>
+        </motion.div>
       </div>
     </div>
   );
