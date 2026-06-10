@@ -226,10 +226,10 @@ export function StatColumns() {
 
   return (
     <>
-      {/* Wave from dark green above */}
+      {/* Wave from dark green above — fill from wave edge DOWN so no dark stripe shows */}
       <div style={{ background: "#0d2818", lineHeight: 0 }}>
         <svg viewBox="0 0 1440 90" preserveAspectRatio="none" style={{ width: "100%", height: 90, display: "block" }}>
-          <path d="M0,0 C360,90 720,20 1080,70 C1260,90 1380,50 1440,60 L1440,0 Z" fill="#F8F4EE" />
+          <path d="M0,45 C360,90 720,20 1080,70 C1260,90 1380,50 1440,60 L1440,90 L0,90 Z" fill="#F8F4EE" />
         </svg>
       </div>
 

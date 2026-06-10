@@ -192,13 +192,7 @@ export default function LandingPage() {
       <NarrativeSection />
 
       {/* Farmer Assurance Section */}
-      <section className="relative overflow-hidden" style={{ backgroundColor: "#F8F4EE", paddingTop: 120, paddingBottom: 96 }}>
-        {/* Top wave — black NarrativeSection flowing into #F8F4EE */}
-        <div style={{ position: "absolute", top: 0, left: 0, right: 0, lineHeight: 0, zIndex: 1 }}>
-          <svg viewBox="0 0 1440 80" preserveAspectRatio="none" style={{ width: "100%", height: 80, display: "block" }}>
-            <path d="M0,0 C480,80 960,0 1440,60 L1440,0 Z" fill="#000000" />
-          </svg>
-        </div>
+      <section className="py-24 relative overflow-hidden" style={{ backgroundColor: "#F8F4EE" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-bold font-display mb-4">What farmers get from CropLink</h2>
