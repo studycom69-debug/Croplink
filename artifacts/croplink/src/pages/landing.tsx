@@ -357,16 +357,25 @@ export default function LandingPage() {
       <StatColumns />
 
       {/* CTA */}
-      <section className="py-24 bg-primary/5">
+      <section className="py-24" style={{ background: "#D4A017" }}>
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-3xl md:text-5xl font-bold font-display mb-6">
+          <h2
+            className="text-3xl md:text-5xl font-bold font-display mb-6"
+            style={{ color: "#1B4332" }}
+          >
             Ready to eliminate harvest risk?
           </h2>
-          <p className="text-xl text-muted-foreground mb-10">
+          <p className="text-xl mb-10" style={{ color: "rgba(27,67,50,0.7)" }}>
             Try the Decision Engine and get instant pre-harvest intelligence for your next procurement.
           </p>
           <Link href="/input">
-            <Button size="lg" className="text-lg px-10 h-14">
+            <Button
+              size="lg"
+              className="text-lg px-10 h-14 transition-colors"
+              style={{ background: "#1B4332", color: "white", border: "none" }}
+              onMouseEnter={e => (e.currentTarget.style.background = "#0d2818")}
+              onMouseLeave={e => (e.currentTarget.style.background = "#1B4332")}
+            >
               Launch Decision Engine
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
@@ -409,9 +418,24 @@ export default function LandingPage() {
             </div>
           </div>
 
-          <div className="flex flex-col md:flex-row justify-between items-center gap-2 text-xs text-gray-500">
-            <div>© 2026 CropLink Agritech. All rights reserved.</div>
-            <div>BHASKAR ID: IN-0526-9471TJ</div>
+          {/* Legal links */}
+          <div style={{ display: "flex", justifyContent: "center", gap: 24, marginBottom: 16 }}>
+            {["Privacy Policy", "Terms of Service", "Cancellation Policy"].map(link => (
+              <a
+                key={link}
+                href="#"
+                style={{ fontSize: 12, color: "rgba(255,255,255,0.35)", textDecoration: "none", transition: "color 0.2s" }}
+                onMouseEnter={e => (e.currentTarget.style.color = "rgba(255,255,255,0.7)")}
+                onMouseLeave={e => (e.currentTarget.style.color = "rgba(255,255,255,0.35)")}
+              >
+                {link}
+              </a>
+            ))}
+          </div>
+
+          {/* Copyright */}
+          <div style={{ textAlign: "center", fontSize: 12, color: "rgba(255,255,255,0.25)" }}>
+            © 2026 CropLink Agritech. All rights reserved. · BHASKAR ID: IN-0526-9471TJ
           </div>
         </div>
       </footer>
